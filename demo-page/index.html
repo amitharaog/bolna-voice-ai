@@ -35,8 +35,17 @@ h2{font-size:30px;font-weight:300;letter-spacing:-.015em;margin:0 0 16px}
 .pnr{font-size:27px;font-weight:400;letter-spacing:.05em}
 .cards b{font-weight:500}
 .cards p{margin:4px 0 0}
-.more{max-width:44em}
-.note{background:#fff;border-radius:18px;padding:18px 22px;margin:24px 0 60px;max-width:52em}
+section{margin-bottom:52px}
+.hero{margin-bottom:0}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{background:#fff;border-radius:18px;padding:20px 22px;counter-increment:s}
+.steps li::before{content:counter(s);display:block;font-size:30px;font-weight:300;line-height:1.1;margin-bottom:8px}
+.steps b{font-weight:500}
+.result{background:#eef6bd;border-radius:18px;padding:16px 22px;margin:16px 0 0}
+.how{margin:0;padding-left:1.3em;max-width:46em;font-size:18px}
+.how li{margin-bottom:8px;padding-left:6px}
+.more{max-width:46em}
+.note{background:#fff;border-radius:18px;padding:18px 22px;margin:0 0 60px;max-width:52em}
 .intro{position:absolute;inset:0;pointer-events:none;display:grid;place-items:center;z-index:5}
 .ball{width:74%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 26%,#fff 0,#fdfdfd 34%,#e3e6e8 72%,#c9ced2 100%);box-shadow:inset -10px -14px 34px rgba(255,255,255,.95),0 40px 70px -24px rgba(70,78,86,.45);animation:grow 1.7s cubic-bezier(.6,0,.3,1) forwards}
 .label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:27px;font-weight:300;animation:gone 1s linear forwards}
@@ -52,7 +61,7 @@ h2{font-size:30px;font-weight:300;letter-spacing:-.015em;margin:0 0 16px}
  .hero{grid-template-columns:minmax(0,1fr);gap:20px;padding:16px 0 44px}
  .stage{justify-self:center;max-width:330px}
  #call{width:100%}
- .cards{grid-template-columns:minmax(0,1fr)}
+ .cards,.steps{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:460px){.top nav{gap:16px}.top{font-size:15px;padding:16px 0}}
 @media (prefers-reduced-motion:reduce){.intro{display:none}.swirl,.stat{animation:none}#call{transition:none}}
@@ -61,7 +70,7 @@ h2{font-size:30px;font-weight:300;letter-spacing:-.015em;margin:0 0 16px}
 <body>
 <div class="bg"></div>
 <div class="wrap">
-<header class="top"><span class="name">Student demo</span><nav aria-label="On this page"><a href="#bookings">Test bookings</a><a href="#about">About</a></nav></header>
+<header class="top"><span class="name">Student demo</span><nav aria-label="On this page"><a href="#try">How to try it</a><a href="#how">How it works</a></nav></header>
 <main>
 <section class="hero">
 <div>
@@ -79,6 +88,25 @@ h2{font-size:30px;font-weight:300;letter-spacing:-.015em;margin:0 0 16px}
 <div class="stat"><strong><span id="n" style="display:inline;font-size:inherit;color:inherit">20</span> of 22</strong><span>tests passed, mostly in text chat, on 23 December 2026</span></div>
 </div>
 </section>
+<section id="try">
+<h2>How to try it</h2>
+<ol class="steps">
+<li>Press <b>Start the call</b> and allow the microphone.</li>
+<li>When it asks for your PNR and last name, say <b>“S B 7 K 2 P, Sharma”</b>.</li>
+<li>Say <b>“Option 1”</b>, then <b>“Yes”</b> when it asks you to confirm.</li>
+</ol>
+<p class="result">Expected result: you are moved to flight 6E 453, seat 14C.</p>
+</section>
+<section id="how">
+<h2>How it works</h2>
+<ol class="how">
+<li>The agent says why it is calling.</li>
+<li>It checks your PNR and last name before it shares any booking details.</li>
+<li>It explains the cancellation and offers only flights with free seats.</li>
+<li>It waits for a clear yes, then rebooks you or raises a refund.</li>
+</ol>
+<p class="more">If it can’t help, it says a person will assist you and ends the call. Calls from this page can’t be transferred to a person.</p>
+</section>
 <section id="bookings">
 <h2>Test bookings</h2>
 <ul class="cards">
@@ -86,7 +114,7 @@ h2{font-size:30px;font-weight:300;letter-spacing:-.015em;margin:0 0 16px}
 <li><div class="pnr">SB8M4Q</div><p>Last name: <b>Gupta</b></p><p>One of the flights is full</p></li>
 <li><div class="pnr">SB3D6W</div><p>Last name: <b>Das</b></p><p>Refuse the flights and ask for a refund</p></li>
 </ul>
-<p class="more">The agent says why it is calling, then asks for a PNR and last name. Headphones give the clearest result.</p>
+<p class="more">Headphones give the clearest result.</p>
 </section>
 <p class="note" id="about"><strong>Student project demo.</strong> This is a Mesa School of Business class exercise. It is not run by or connected to IndiGo. The bookings are made-up test data, so please do not give real booking details.</p>
 </main>
