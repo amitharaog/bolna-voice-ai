@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Student demo: flight rebooking voice agent</title>
+<style>
+body{margin:0;font:17px/1.5 system-ui,sans-serif;color:#1b2333;background:#f6f7fa}
+main{max-width:680px;margin:0 auto;padding:32px 20px 60px}
+h1{font-size:30px;line-height:1.2;margin:0 0 16px}
+h2{font-size:20px;margin:28px 0 8px}
+#call{display:block;width:100%;border:0;border-radius:12px;padding:22px;font:600 24px/1.2 system-ui,sans-serif;color:#fff;background:#0b7a3b;cursor:pointer}
+#call:hover{background:#096531}
+#call.on{background:#b3261e}
+#call:focus-visible{outline:3px solid #1b2333;outline-offset:3px}
+#status{margin:12px 0 0;min-height:52px;font-size:18px}
+.note{background:#fff4d6;border:1px solid #e8cf8a;border-radius:8px;padding:12px 16px;margin-top:20px}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{text-align:left;padding:10px 12px;border:1px solid #dde1ea;vertical-align:top}
+</style>
+</head>
+<body>
+<main>
+<h1>Flight rebooking voice agent</h1>
+<button id="call" type="button">Start the call</button>
+<p id="status" role="status">Press the green button, then choose Allow when the browser asks for your microphone.</p>
+<h2>Test bookings</h2>
+<table>
+<tr><th>PNR</th><th>Last name</th><th>Try this</th></tr>
+<tr><td>SB7K2P</td><td>Sharma</td><td>Move to a new flight</td></tr>
+<tr><td>SB8M4Q</td><td>Gupta</td><td>One of the flights is full</td></tr>
+<tr><td>SB3D6W</td><td>Das</td><td>Refuse the flights and ask for a refund</td></tr>
+</table>
+<p>The agent says why it is calling, then asks for a PNR and last name. It speaks English and Hindi. Headphones give the clearest result.</p>
+<p class="note"><strong>Student project demo.</strong> This is a Mesa School of Business class exercise. It is not run by or connected to IndiGo. The bookings are made-up test data, so please do not give real booking details.</p>
+</main>
+<!-- Replace both placeholders with your own Bolna agent ID and web call public key. -->
+<bolna-widget id="w" style="display:none" agent-id="YOUR_BOLNA_AGENT_ID" public-key="YOUR_BOLNA_WEB_CALL_KEY" variant="card"></bolna-widget>
+<script>
+var w=document.getElementById('w'),b=document.getElementById('call'),s=document.getElementById('status'),pressed=false;
+var text={
+ idle:['Start the call','The call has ended. Press the button to call again.'],
+ connecting:['Cancel','Connecting. If the browser asks for your microphone, choose Allow.'],
+ active:['End the call','You are on the call. Speak after the greeting.'],
+ 'mic-blocked':['Try again','The microphone is blocked. Click the icon to the left of the web address, set Microphone to Allow, reload the page and try again.'],
+ busy:['Try again','The line is busy or has reached its call limit. Wait a minute and try again.'],
+ unavailable:['Try again','The agent could not be reached. Reload the page and try again.'],
+ failed:['Try again','The call did not connect. Try again, or use another network such as a phone hotspot.']
+};
+function show(p){if(!pressed)return;var t=text[p]||text.failed;b.textContent=t[0];s.textContent=t[1];b.className=(p==='active'||p==='connecting')?'on':'';}
+new MutationObserver(function(){show(w.getAttribute('data-phase'));}).observe(w,{attributes:true,attributeFilter:['data-phase']});
+function load(src,next){var e=document.createElement('script');e.src=src;e.onerror=next;document.head.appendChild(e);}
+load('/widget.js',function(){load('https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.1.0/dist/bolna-widget.min.js',function(){s.textContent='The calling tool did not load on this network. Reload the page or try another network.';});});
+b.addEventListener('click',function(){
+ if(!w.toggleCall){s.textContent='The calling tool is still loading. Wait a few seconds and press again.';return;}
+ pressed=true;w.toggleCall();
+});
+</script>
+</body>
+</html>
